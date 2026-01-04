@@ -5,45 +5,48 @@ export default{
     data(){
         return{
             firstname:"",
-            formFilled:false
+            showForm:true,
+            showWelcomeMessage:false,
+            showSubjects:false
         };
     },
     methods:{
         submit(){
             if(this.firstname.trim()!==""){
-                this.formFilled=true;
+                this.showForm = false;
+                this.showWelcomeMessage = true;
             }else{
                 alert("");
             }
+        },
+        showSubjectsButton(){
+            this.showForm = false;
+            this.showWelcomeMessage = false;
+            this.showSubjects = true;
         }
     }
 };
 </script>
 
 <template>
-    <div v-if="!formFilled">
+    <div v-if ="showForm">
        <form class="app">
           <div><input type="text" placeholder="first-name" v-model="firstname"></div>
           <div><button @click="submit">enter</button></div>
        </form>
     </div>
-    <div v-else class="welcomepage">
+    <div v-if = "showWelcomeMessage" class="welcomepage">
         <div>
             Welcome, {{firstname}}
         </div>
+        <button @click="showSubjectsButton">SUBJECTS</button>
+    </div>
+    <div v-if ="showSubjects" class="subjects-container">
+        <div class="subject">MATHS</div>
+        <div class="subject">CHEM</div>
+        <div class="subject">PHY</div>
     </div>
 </template>
 
 <style scoped>
-.app{
-    background:green;
-}
-.welcomepage{
-    margin:0;
-    padding:0;
-    box-sizing:content-box;
-    height:100vh;
-    background:blue;
-    overflow:hidden;
-}
 </style>

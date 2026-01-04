@@ -1,18 +1,18 @@
 <script>
 import FirstPage from '@/components/FirstPage.vue';
-import Subjects from '@/components/Subjects.vue';
+import Attention from '@/components/Attention.vue';
 
 export default{
     components:{
         FirstPage,
-        Subjects
+        Attention
     }
 }
 </script>
 
 <template>
     <FirstPage/>
-    <Subjects/>
+    <Attention/>
 </template>
 
 <style scoped>
