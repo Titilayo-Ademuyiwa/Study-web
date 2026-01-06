@@ -1,0 +1,21 @@
+{
+    "manifest_version" : 3,
+    "name" : "Study Focus Blocker",
+    "version" : "1.0",
+    "description" : "Blocks websites that have the ability to cause students' distracion.",
+    "permissions": ["declarativeNetRequest"],
+    "host_permissions" : [
+        "*://instagram.com/*",
+        "*://tiktok.com/*",
+        "*://facebook.com/*",
+        "*://youtubee.com/*",
+        "*://web.whatsapp.com/*"
+    ],
+    "background" : {"service_worker" : "block.js"},
+    "content_scripts":[
+        {
+            "matches" : ["///*"],
+            "js":["connect.js"]
+        }
+    ]
+}
