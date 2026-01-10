@@ -1,50 +1,31 @@
 <script>
 
 export default{
-    name:"FirstPage",
+    name : "FirstPage",
     data(){
         return{
-            firstname:"",
-            showForm:true,
-            showWelcomeMessage:false,
-            showSubjects:false
+            firstName:""
         };
     },
     methods:{
-        submit(){
-            if(this.firstname.trim()!==""){
-                this.showForm = false;
-                this.showWelcomeMessage = true;
-            }else{
-                alert("");
+        submitFirstName(){
+            if(this.firstName.trim() === ""){
+                alert("no name");
+                return;
             }
-        },
-        showSubjectsButton(){
-            this.showForm = false;
-            this.showWelcomeMessage = false;
-            this.showSubjects = true;
+            this.$emit("firstname-submitted", this.firstName);
+            }
         }
-    }
-};
+    };
+   
 </script>
 
 <template>
-    <div v-if ="showForm">
-       <form class="app">
-          <div><input type="text" placeholder="first-name" v-model="firstname"></div>
-          <div><button @click="submit">enter</button></div>
+    <div class="show-form">
+       <form  @submit.prevent ="submitFirstName"  class="app">
+          <div><input type="text" placeholder="first-name" v-model="firstName"></div>
+          <div><button type ="submit">enter</button></div>
        </form>
-    </div>
-    <div v-if = "showWelcomeMessage" class="welcomepage">
-        <div>
-            Welcome, {{firstname}}
-        </div>
-        <button @click="showSubjectsButton">SUBJECTS</button>
-    </div>
-    <div v-if ="showSubjects" class="subjects-container">
-        <div class="subject">MATHS</div>
-        <div class="subject">CHEM</div>
-        <div class="subject">PHY</div>
     </div>
 </template>
 

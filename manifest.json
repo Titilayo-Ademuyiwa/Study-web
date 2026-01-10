@@ -14,7 +14,7 @@
     "background" : {"service_worker" : "block.js"},
     "content_scripts":[
         {
-            "matches" : ["///*"],
+            "matches" : ["//http://localhost:5173/*"],
             "js":["connect.js"]
         }
     ]
