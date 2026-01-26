@@ -22,9 +22,11 @@ export default{
 
 <template>
     <div class="show-form">
-       <form  @submit.prevent ="submitFirstName"  class="app">
+       <form @submit.prevent ="submitFirstName">
         <div class="form-style">
-          <div><input type="text" placeholder="first-name" v-model="firstName"></div>
+          <div><input
+            class="name" type="text" placeholder="first-name" v-model="firstName"></div>
+            <br/>
           <div><button type ="submit" class="btn">enter</button></div>
         </div>
        </form>
@@ -33,25 +35,25 @@ export default{
 
 <style scoped>
     .show-form{
-        position:relative;
         min-height: 100vh;
-        background-image: url('/src/assets/greyson-joralemon-9IBqihqhuHc-unsplash.jpg');
-        background-size: cover;
-    }
-    .show-form::before{
-        position: absolute;
-        content: '';
-        background: black;
-        min-height: 100vh;
-        opacity: 0.7;
     }
     .form-style{
         position: fixed;
-        background: red;
+        border:10vh,solid,red;
         height: fit-content;
         width: fit-content;
-        top: 50%;
+        top: 40%;
         left: 50%;
-        transform: translate(-50%,50%);
+        transform: translate(-50%);
+        text-align: center;
+    }
+    .btn{
+        border: 1px,solid,white;
+        background: white;
+    }
+    .name{
+        border: none;
+        outline: none;
+        box-shadow: none;
     }
 </style>
